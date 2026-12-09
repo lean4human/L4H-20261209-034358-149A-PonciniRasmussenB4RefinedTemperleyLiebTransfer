@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=3 the first size is included, with powers 1, 2 and x degrees 0, 1. No specialization at a pole of β occurs.",
+      "clause": "scope",
+      "conclusion": "A single array of polynomials over ℂ and a single monic denominator give the full identity.",
+      "definitions": "RatFunc ℂ is ℂ(β), with β the image of Polynomial.X. The Chebyshev and coordinate calculations are in K[x].",
+      "dependencies": "Mathlib rational functions, polynomials, finite sums and existential uniqueness.",
+      "hypotheses": "The generic loop weight is built into the field. The size lower bound is the only antecedent.",
+      "nonvacuity": "The natural number n=3 satisfies the size bound. The denominator is nonzero by monicity.",
+      "quantifiers": "All n ≥ 3, with exactly one pair of denominator and numerator array for each n.",
+      "scope_and_credit": "Xavier Poncini and Jørgen Rasmussen, arXiv:2206.14462v2, Appendix B.3, p. 40. The same formula first appeared in arXiv:2206.14462v1 on 29 June 2022 as Conjecture A.4, equation (A.45), p. 38.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The middle coefficient occurs once. The sum pairs every j=1,…,n with its reciprocal partner.",
+      "clause": "transfer",
+      "conclusion": "The symmetric Laurent coefficients give the Chebyshev T reduction of (4.39). Planarity forces zero coefficients at all indices outside the noncrossing pairing basis.",
+      "definitions": "Four ports per tile, local pairings set by the rotated marks, vertical and horizontal joins, and one side join at each end. EqvGen gives connected components and counts each interior loop once.",
+      "dependencies": "Mathlib EqvGen, finite sums and first-kind Chebyshev polynomials.",
+      "hypotheses": "A state uses R(u)=1+ue with the orientations displayed in (4.26)–(4.27). The boundary is the top and bottom n endpoints.",
+      "nonvacuity": "Independent enumeration reproduces all joint coefficient terms of (4.86) for n=2 and verifies reciprocal symmetry and noncrossing support for n=1 through 5.",
+      "quantifiers": "Each coefficient sums over all two-tile choices in each column. The identity compares every boundary coordinate.",
+      "scope_and_credit": "Definition in §§4.1 and 4.3, in particular (4.25)–(4.27) and (4.36)–(4.39).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Working in the rational function field avoids the β=0 pole of the normalized h. Only the second principal Hamiltonian is used.",
+      "clause": "hamiltonian",
+      "conclusion": "Derivative evaluation divided by 2β gives the source-normalized h at u=−2/β. The positive h powers are computed in the diagram product.",
+      "definitions": "u²(β²+2βx+4)=u(β+2u)(2+βu) under x=u+u⁻¹. Equation (4.45) and reciprocity give the polynomial quotient. For a linear divisor D, evaluating the derivative at its root gives D′ times the quotient there.",
+      "dependencies": "The second-kind Chebyshev polynomials, ordinary polynomial differentiation and evaluation, and the stacking rule.",
+      "hypotheses": "Over ℂ(β), 2β is nonzero. The unit diagram is the through-line diagram and multiplication stacks diagrams, weighting loops by β.",
+      "nonvacuity": "Independent graph enumeration agrees with (B.15) for n=3 at β=1, 3, 4 and −3 using exact arithmetic.",
+      "quantifiers": "The residual and Hamiltonian are defined for each diagram coordinate. Multiplication of powers sums all pairs of diagrams at each step.",
+      "scope_and_credit": "Proposition 4.4, Corollaries 4.5 and 4.6, Proposition 4.12, and the check in Appendix B.2, (B.15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The monic constant 1 is allowed. Repeated denominator roots are permitted. Particular degrees in β and parity recorded in (B.46) are finite-size observations.",
+      "clause": "normalized-expansion",
+      "conclusion": "Multiplying by the monic denominator gives the coefficientwise equation (B.45). Replacing x by u+u⁻¹ and multiplying the coefficient polynomials by u^(n−2) preserves the common-root condition, yielding the second-branch denominator of (4.87).",
+      "definitions": "Fin (n.choose (n / 2) - 1) starts h powers at i.val+1. Fin (n-1) starts spectral degrees at k.val. Polynomials in β embed into K and the equality is cleared in K[x].",
+      "dependencies": "The leading bound deg m_h ≤ c_n is Proposition 4.13. The unit coefficient character annihilates h, so m_h has zero constant term. Joint reduction is the monic least common denominator over ℂ[β].",
+      "hypotheses": "At a denominator root at least one coefficient must be nonzero. Monicity fixes the common scalar.",
+      "nonvacuity": "The embedding in the u-variable is injective after any complex specialization of the numerator coefficients, by comparing the largest Laurent exponent. Dependent positive h powers would violate uniqueness by a denominator multiple of a cleared relation.",
+      "quantifiers": "A denominator in ℂ[β] and a rectangular coefficient array in ℂ[β] are jointly unique. The root condition ranges over every complex z.",
+      "scope_and_credit": "Conjecture B.4, (B.45), and the second branch of 4.19, (4.87). The latter starts with the actual minimal-polynomial degree and covers both branches. B.3 fixes h₀ and has a different prescribed decomposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31573f1c0ee17f4560d9f35e9942c3f761fe7a2822a45b8599538e54406d166a",
+  "repository": "lean4human/L4H-20261209-034358-149A-PonciniRasmussenB4RefinedTemperleyLiebTransfer",
+  "reviewer_operation": "site-review-HdhJZnMZBNNgQhcGXdVqY-ZsM6pTxfvzmqxhb7XF980",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently read v2 PDF, the English and Chinese publication content, both frozen manuscripts and the registered Lean file agree on the scope of (B.45). The target has the generic loop weight, the correct local tile rotations, the second normalized Hamiltonian, the Chebyshev unit term and factor, the precise index rectangle and joint monic reduction. I independently compiled the exact registered file with Lean 4.35.0 and the frozen Mathlib revision. The denominator is tracked to (4.87) by the reciprocal change of variables. Both authors and the two preprint revisions are identified. The proof evidence for B.1 and C.12 has different scope, and the frozen upstream has no full formal answer to B.4.",
+  "source_digest": "79be24143262e3cdf439445f56f10934e3ea07f958ece4cac393db7ad0522068",
+  "target_id": "proposition"
+}

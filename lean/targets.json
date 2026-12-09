@@ -24,6 +24,30 @@
           "value": "猜想给出倒数对称谱变量下归一化哈密顿量展开的唯一形式。次数界与公分母刻画展开对谱参数及环权重的依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "n=3 is included. Monic constant denominators are permitted. Rational-function poles are handled by the generic field and the monic cleared identity.",
+        "correspondence": {
+          "conclusion": "There exists a unique normalized pair satisfying the complete identity in (B.45) with all indicated powers, degrees and diagram coordinates.",
+          "correspondence": "The graph connectivity and loop count linearize the same diagrams. The Chebyshev form implements the x substitution. Differentiation at the simple linear factor gives the required quotient value. Clearing the monic denominator and aggregating the finite coefficients leave the polynomial identity unchanged.",
+          "definitions": "Use the TL diagram algebra over ℂ(β), the oriented double row (4.27), its reciprocal reduction (4.39), and h normalized by (4.74).",
+          "hypotheses": "n is an integer at least 3. β is an indeterminate and the polynomial identity is over ℂ(β).",
+          "reviewer": "site-review-HdhJZnMZBNNgQhcGXdVqY-ZsM6pTxfvzmqxhb7XF980",
+          "scope": "The second-hamiltonian refinement is the entire target. The (B.46) observations apply at n=3,4,5. The two-branch (4.87), first-branch (B.23), denominator factorization, specialized exceptional sets and eight-vertex expansion have separate hypotheses or conclusions.",
+          "source_statement": "Conjecture B.4, Appendix B.3, printed and PDF p. 40, equation (B.45), arXiv:2206.14462v2. https://arxiv.org/pdf/2206.14462v2#page=40"
+        },
+        "dependencies": "Only Mathlib is imported by the frozen Lean file. The correspondence uses the source identities (4.36)–(4.45) and (4.74).",
+        "domains": "Natural n, finite noncrossing pairing coordinates with ambient zero padding, K[x] with K=ℂ(β), and a monic denominator and finite array in ℂ[β].",
+        "evidence": {
+          "audit_sha256": "774adcf8809898f7ad0a8abb3686ccd97162f560ab14379629df19b9dcc7f09f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31573f1c0ee17f4560d9f35e9942c3f761fe7a2822a45b8599538e54406d166a"
+        },
+        "nonvacuity": "The closed double-row coefficient computation and h normalization agree with exact small-size examples in (4.86) and (B.15).",
+        "preparer": "site-publication-fe3ab790d32504892e1f8b2f6fb9093e7ba9b417",
+        "reviewer": "site-review-HdhJZnMZBNNgQhcGXdVqY-ZsM6pTxfvzmqxhb7XF980",
+        "source_sha256": "79be24143262e3cdf439445f56f10934e3ea07f958ece4cac393db7ad0522068",
+        "target_digest": "d138c5d7780a74d74773bd43b8f295a8b5b548bbc834fecb56c0fbc9c3dae53c"
+      },
       "source": {
         "authors": [
           "Xavier Poncini",
@@ -35,7 +59,7 @@
         "revision": "fe3ab790d32504892e1f8b2f6fb9093e7ba9b417",
         "sha256": "79be24143262e3cdf439445f56f10934e3ea07f958ece4cac393db7ad0522068"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d138c5d7780a74d74773bd43b8f295a8b5b548bbc834fecb56c0fbc9c3dae53c"
     }
   }
